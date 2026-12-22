@@ -20,7 +20,9 @@ const campo = (bloco, nome) => limpa((bloco.match(new RegExp(`<${nome}[^>]*>([\\
         link: campo(m[1], 'link'),
         fonte: campo(m[1], 'source'),
         data: new Date(campo(m[1], 'pubDate')).toISOString().slice(0, 10)
-      })).filter(n => n.titulo && n.link.startsWith('https://'));
+      })).filter(n => n.titulo && n.link.startsWith('https://'))
+        // só o que fala de seleção; corta notícias de operações e solenidades
+        .filter(n => /concurso|edital|vagas|inscriç|inscric|banca|gabarito|nomeaç|convocaç/i.test(n.titulo));
       concursos[t.concurso] = itens.sort((a, b) => b.data.localeCompare(a.data)).slice(0, 8);
       console.log(t.concurso, concursos[t.concurso].length, 'manchetes');
     } catch (e) {
