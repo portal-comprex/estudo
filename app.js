@@ -79,7 +79,7 @@ hoje(){const d=diaAtual(),dom=ehDomingo(),lista=dom?DOM.filter(e=>e.dia===domAtu
  const venc=S.ref.filter(r=>!r.f&&r.d<=d),prox=S.ref.filter(r=>!r.f&&r.d>d).sort((a,b)=>a.d-b.d).slice(0,6);
  $('#app').innerHTML=`${botaoEstudar()}<div class="grid"><div class="card stat"><span class="mu">Próximo</span><b>${dom?'Domingo '+domAtual():'Dia '+d}</b></div><div class="card stat"><span class="mu">Ciclo concluído</span><b>${Math.round(100*feitas/tot)}%</b><span class="mu">${feitas} de ${tot} etapas</span></div><div class="card stat"><span class="mu">Questões aqui</span><b>${S.hist.length}</b><span class="mu">${S.hist.length?Math.round(100*ac/S.hist.length)+'% de acerto':'comece na aba Questões'}</span></div><div class="card stat"><span class="mu">Data da prova</span><input type="date" data-c="prova" value="${esc(S.prova)}"></div></div>
  ${alertas()}${venc.length?`<div class="card"><h3>Reforços dos seus erros</h3>${venc.map(htmlRef).join('')}</div>`:''}
- <div class="card"><h3>${dom?'Domingo '+domAtual():'Dia '+d+' do ciclo'}</h3>${lista.map(htmlEtapa).join('')}</div>
+ <div class="card"><h3>${dom?'Domingo '+domAtual():'Dia '+d+' do ciclo'}</h3>${lista.map(htmlEtapa).join('')}</div>${window.htmlNoticias?htmlNoticias():''}
  ${prox.length?`<div class="card"><h3>Próximos reforços agendados</h3>${prox.map(htmlRef).join('')}</div>`:''}`},
 
 crono(){const tipo=this._tipo||'c',l=tipo==='c'?CICLO:DOM,dias=[...new Set(l.map(e=>e.dia))],sel=this._dia&&dias.includes(this._dia)?this._dia:(tipo==='c'?diaAtual():domAtual());
