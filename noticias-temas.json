@@ -1,4 +1,9 @@
 [
-  { "concurso": "PRF", "busca": "concurso PRF \"Polícia Rodoviária Federal\"" },
-  { "concurso": "CFO PMES", "busca": "concurso CFO PMES oficial Polícia Militar Espírito Santo" }
+  { "concurso": "PRF", "busca": "concurso PRF \"Polícia Rodoviária Federal\" edital" },
+  { "concurso": "CFO PMES", "busca": "concurso CFO PMES oficial Polícia Militar Espírito Santo" },
+  { "concurso": "Federais", "busca": "concurso público federal edital vagas", "exige": "[Ff]ederal|União|CNU|INSS|Receita|\\bPF\\b|PRF|IBGE|Banco Central|\\bTR[FET]|\\bTSE\\b|\\bSTF\\b|\\bSTJ\\b|Câmara|Senado|\\bTCU\\b|\\bCGU\\b|Ibama|Correios|Caixa|Banco do Brasil" },
+  { "concurso": "Espírito Santo", "busca": "concurso público \"Espírito Santo\" OR ES edital vagas", "exige": "\\bES\\b|Espírito Santo|PM-?ES\\b|PC-?ES\\b|TJ-?ES\\b|capixaba" },
+  { "concurso": "São Paulo", "busca": "concurso público \"São Paulo\" OR SP edital vagas", "exige": "\\bSP\\b|São Paulo|PM-?SP\\b|PC-?SP\\b|TJ-?SP\\b|paulista" },
+  { "concurso": "Rio de Janeiro", "busca": "concurso público \"Rio de Janeiro\" OR RJ edital vagas", "exige": "\\bRJ\\b|Rio de Janeiro|PM-?ERJ\\b|PC-?RJ\\b|TJ-?RJ\\b|fluminense" },
+  { "concurso": "Minas Gerais", "busca": "concurso público \"Minas Gerais\" OR MG edital vagas", "exige": "\\bMG\\b|Minas Gerais|PM-?MG\\b|PC-?MG\\b|TJ-?MG\\b|mineir" }
 ]

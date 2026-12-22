@@ -1,17 +1,22 @@
-/* Quadro de notícias da aba Hoje. Lê o arquivo que o robô semanal grava no repositório. */
+/* Notícias (federais e Sudeste). Lê o arquivo que o robô semanal grava no repositório. */
 (()=>{
 const URL_NOTICIAS='https://raw.githubusercontent.com/portal-comprex/estudo/main/dados/noticias.json';
-let dados=null;
+const GRUPOS=['Federais','Espírito Santo','São Paulo','Rio de Janeiro','Minas Gerais'];
+let dados=null,grupo='meu';
 const br=d=>String(d).split('-').reverse().join('/');
-const miolo=()=>{
- const nome=PRF?'PRF':DEF.nome;
- const chave=Object.keys(dados?.concursos||{}).find(k=>k.toLowerCase()===String(nome).toLowerCase());
- const lista=(chave?dados.concursos[chave]:[]).filter(n=>String(n.link).startsWith('https://'));
+const nomeConc=()=>PRF?'PRF':DEF.nome;
+const chaveDe=nome=>Object.keys(dados?.concursos||{}).find(k=>k.toLowerCase()===String(nome).toLowerCase());
+const miolo=limite=>{
+ const nome=grupo==='meu'?nomeConc():grupo,chave=chaveDe(nome);
+ const lista=(chave?dados.concursos[chave]:[]).filter(n=>String(n.link).startsWith('https://')).slice(0,limite);
  const busca='https://news.google.com/search?q='+encodeURIComponent('concurso '+nome)+'&hl=pt-BR&gl=BR&ceid=BR:pt-419';
- return `<h3>Notícias do concurso</h3>${lista.map(n=>`<div class="et"><a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.titulo)}</a><div class="mu">${esc(br(n.data))}${n.fonte?' · '+esc(n.fonte):''}</div></div>`).join('')||'<p class="mu">Sem manchetes guardadas para este concurso.</p>'}
+ const chips=[['meu',nomeConc()],...GRUPOS.map(g=>[g,g])].map(([v,r])=>`<button class="chip ${v===grupo?'on':''}" data-a="notGrupo" data-v="${esc(v)}">${esc(r)}</button>`).join('');
+ return `<h3>Notícias de concursos</h3><div class="chips">${chips}</div>${lista.map(n=>`<a class="noticia" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer"><span>${esc(n.titulo)}</span><small>${esc(br(n.data))}${n.fonte?' · '+esc(n.fonte):''}</small></a>`).join('')||'<p class="mu">Sem manchetes guardadas aqui ainda.</p>'}
  <p class="mu">${dados?'Busca automática de '+esc(br(dados.atualizado))+'. ':''}Confirme edital e datas na banca ou no Diário Oficial. <a href="${busca}" target="_blank" rel="noopener noreferrer">Buscar agora</a></p>`};
-window.htmlNoticias=()=>`<div class="card" id="noticias">${miolo()}</div>`;
-fetch(URL_NOTICIAS,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
- if(!j)return;dados=j;const el=document.getElementById('noticias');if(el)el.innerHTML=miolo();
-}).catch(()=>{});
+const desenhar=()=>{const el=document.getElementById('noticias');if(el)el.innerHTML=miolo(+el.dataset.n)};
+window.htmlNoticias=(n=5)=>`<div class="card" id="noticias" data-n="${n}">${miolo(n)}</div>`;
+ABAS.noticias='Notícias';
+TELAS.noticias=()=>{$('#app').innerHTML=htmlNoticias(8)};
+ACOES.notGrupo=v=>{grupo=v;desenhar()};
+fetch(URL_NOTICIAS,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){dados=j;desenhar()}}).catch(()=>{});
 })();

@@ -22,7 +22,9 @@ const campo = (bloco, nome) => limpa((bloco.match(new RegExp(`<${nome}[^>]*>([\\
         data: new Date(campo(m[1], 'pubDate')).toISOString().slice(0, 10)
       })).filter(n => n.titulo && n.link.startsWith('https://'))
         // só o que fala de seleção; corta notícias de operações e solenidades
-        .filter(n => /concurso|edital|vagas|inscriç|inscric|banca|gabarito|nomeaç|convocaç/i.test(n.titulo));
+        .filter(n => /concurso|edital|vagas|inscriç|inscric|banca|gabarito|nomeaç|convocaç/i.test(n.titulo))
+        // abrangência: só federais e Sudeste, conforme o campo "exige" do tema
+        .filter(n => !t.exige || new RegExp(t.exige).test(n.titulo.replace(/ - [^-]*$/, '')));
       concursos[t.concurso] = itens.sort((a, b) => b.data.localeCompare(a.data)).slice(0, 8);
       console.log(t.concurso, concursos[t.concurso].length, 'manchetes');
     } catch (e) {
