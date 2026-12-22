@@ -1,7 +1,7 @@
 /* Sincronização pelo GitHub: o progresso vira um arquivo JSON num repositório PRIVADO seu.
    O token fica só neste navegador, nunca no repositório. */
 (()=>{
-const CK='prf-github-v1';
+const CK=K('prf-github-v1');
 let C={};try{C=JSON.parse(localStorage.getItem(CK)||'{}')}catch(e){}
 const gravaC=()=>localStorage.setItem(CK,JSON.stringify(C));
 let msg='',timer=null,ocupado=false,denovo=false;
@@ -60,7 +60,7 @@ async function sincronizar(){
   /* concursos cadastrados (edital e questões) */
   const arqC=await lerArquivo('concursos.json'),remotos=arqC.texto?JSON.parse(arqC.texto):{};
   let novos=false;for(const[id,d]of Object.entries(remotos))if(!LISTA[id]){LISTA[id]=d;novos=true}
-  if(novos){localStorage.setItem('prf-concursos',JSON.stringify(LISTA));window.montarSeletor?.()}
+  if(novos){localStorage.setItem(K('prf-concursos'),JSON.stringify(LISTA));window.montarSeletor?.()}
   const textoC=JSON.stringify(ordenado(LISTA));
   if(Object.keys(LISTA).length&&textoC!==arqC.texto)await gravarArquivo('concursos.json',textoC,arqC.sha);
 

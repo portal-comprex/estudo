@@ -126,10 +126,10 @@ function lerQuestoes(abas,topicos){
  });
  return{saida,erros};
 }
-const gravarLista=()=>localStorage.setItem('prf-concursos',JSON.stringify(LISTA));
-const usar=id=>{localStorage.setItem('prf-concurso',id);location.reload()};
+const gravarLista=()=>localStorage.setItem(K('prf-concursos'),JSON.stringify(LISTA));
+const usar=id=>{localStorage.setItem(K('prf-concurso'),id);location.reload()};
 function montarSeletor(){
- $('#conc').innerHTML=`<option value="prf">PRF</option>${Object.entries(LISTA).map(([id,d])=>`<option value="${esc(id)}">${esc(d.nome)}</option>`).join('')}`;
+ $('#conc').innerHTML=`${PERFIL.prf?'<option value="prf">PRF</option>':''}${DEF?.vazio?'<option value="vazio">Sem concurso</option>':''}${Object.entries(LISTA).map(([id,d])=>`<option value="${esc(id)}">${esc(d.nome)}</option>`).join('')}`;
  $('#conc').value=CONC;$('#marca').textContent=PRF?'PRF':DEF.nome;
 }
 

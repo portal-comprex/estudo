@@ -1,8 +1,10 @@
 /* Escolhe o concurso ativo e troca os dados antes de a página montar. PRF usa os arquivos de dados/. */
-const LISTA=(()=>{try{return JSON.parse(localStorage.getItem('prf-concursos'))||{}}catch(e){return{}}})();
-const CONC=LISTA[localStorage.getItem('prf-concurso')]?localStorage.getItem('prf-concurso'):'prf';
+const LISTA=(()=>{try{return JSON.parse(localStorage.getItem(K('prf-concursos')))||{}}catch(e){return{}}})();
+const escolhido=localStorage.getItem(K('prf-concurso'));
+/* perfil sem a PRF abre o primeiro concurso dele; sem nenhum, um espaço vazio com o primeiro passo */
+const CONC=LISTA[escolhido]?escolhido:PERFIL.prf?'prf':Object.keys(LISTA)[0]||'vazio';
 const PRF=CONC==='prf';
-const DEF=LISTA[CONC];
+const DEF=CONC==='vazio'?{nome:'Sem concurso',vazio:true,porDia:1,questoes:[],topicos:[{mat:'Primeiros passos',ass:'Cadastre seu concurso na aba Concursos',p:1}]}:LISTA[CONC];
 
 /* Monta o ciclo: assuntos prioritários têm mais blocos e mais revisões. */
 function gerarCiclo(topicos,porDia){

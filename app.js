@@ -1,4 +1,4 @@
-const KEY=PRF?'prf-estudo-v1':'estudo-'+CONC;
+const KEY=K(PRF?'prf-estudo-v1':'estudo-'+CONC);
 let S={et:{},hist:[],ref:[],notas:{},prova:''};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));window.aoSalvar?.()}catch(e){alert('Não consegui salvar neste navegador. Exporte um backup.')}};
@@ -160,7 +160,7 @@ function resultado(){
 }
 
 /* materiais próprios (IndexedDB) e leitura de Word */
-const db=()=>new Promise((ok,no)=>{const r=indexedDB.open(PRF?'prf-materiais':'materiais-'+CONC,1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const db=()=>new Promise((ok,no)=>{const r=indexedDB.open(K(PRF?'prf-materiais':'materiais-'+CONC),1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const tx=async(m,fn)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('f',m),r=fn(t.objectStore('f'));t.oncomplete=()=>ok(r.result);t.onerror=()=>no(t.error)})};
 async function listarMeus(){try{const k=await tx('readonly',s=>s.getAllKeys());if($('#meus'))$('#meus').innerHTML=k.map(n=>`<div class="row et"><span>${esc(n)}</span><button data-a="meu" data-v="${esc(n)}">Abrir</button><button data-a="del" data-v="${esc(n)}">Remover</button></div>`).join('')}catch(e){$('#meus').textContent='Este navegador não permite guardar arquivos aqui.'}}
 async function textoDocx(blob){
