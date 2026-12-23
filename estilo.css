@@ -34,6 +34,16 @@ nav [data-v=importar]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
 .card p,.card li,.card summary{overflow-wrap:anywhere}
 .leitura{max-width:780px;margin-left:auto;margin-right:auto;font-size:16px;line-height:1.7}.leitura li{margin-bottom:7px}
 
+/* marca d'água e ilustrações (desenhos próprios, sem brasões oficiais) */
+main{position:relative;min-height:calc(100vh - 64px);isolation:isolate}
+main::before{content:"";position:fixed;z-index:-1;pointer-events:none;top:64px;bottom:0;left:var(--lado);right:0;background:url(marca.svg) center/min(62vh,70%) no-repeat;opacity:.09}
+#app::before{content:"Rumo à aprovação";display:flex;align-items:flex-end;height:170px;margin-bottom:14px;padding:14px 20px;border-radius:14px;color:#fff;font-size:22px;font-weight:700;text-shadow:0 2px 8px #000a;background:url(estudos.svg) center/cover;box-shadow:var(--sombra)}
+body[data-tela=hoje] #app::before,body[data-tela=estudo] #app::before,body[data-tela=crono] #app::before{content:"Rodovias federais, rumo à PRF";background-image:url(rodovia.svg)}
+body[data-tela=noticias] #app::before,body[data-tela=concursos] #app::before,body[data-tela=perfis] #app::before{content:"Órgãos federais e do Sudeste";background-image:url(orgaos.svg)}
+.card{background:color-mix(in srgb,var(--card) 93%,transparent)}
+@media (max-width:860px){main::before{left:0}#app::before{height:110px;font-size:17px}}
+@media print{main::before,#app::before{display:none}}
+
 /* barra superior */
 .topo{position:sticky;top:0;z-index:20;margin-left:var(--lado);display:flex;align-items:center;gap:12px;padding:12px 22px;background:var(--card);border-bottom:1px solid var(--bd)}
 .topo h1{font-size:18px;margin:0;flex:1}

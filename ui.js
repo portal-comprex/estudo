@@ -3,7 +3,7 @@
 const corpo=document.body,app=document.getElementById('app');
 const atualizar=()=>{
  const on=document.querySelector('#nav button.on');
- if(on)document.getElementById('titulo').textContent=on.textContent.replace('▶','').trim();
+ if(on){document.getElementById('titulo').textContent=on.textContent.replace('▶','').trim();corpo.dataset.tela=on.dataset.v}
 };
 /* o símbolo ▶ já vem como ícone no menu */
 const limpar=()=>{const b=document.querySelector('#nav [data-v=estudo]');if(b&&b.textContent.startsWith('▶'))b.textContent='Estudar'};
