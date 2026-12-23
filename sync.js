@@ -64,6 +64,15 @@ async function sincronizar(){
   const textoC=JSON.stringify(ordenado(LISTA));
   if(Object.keys(LISTA).length&&textoC!==arqC.texto)await gravarArquivo('concursos.json',textoC,arqC.sha);
 
+  /* simulados e conteúdos importados: junta por id e respeita o que foi removido */
+  const nomeI=`importados-${CONC}.json`,arqI=await lerArquivo(nomeI),ri=arqI.texto?JSON.parse(arqI.texto):{q:[],c:[],x:[]};
+  const fora=new Set([...IMP.x,...ri.x]),junta=(a,b)=>{const m=new Map();for(const i of [...a,...b])if(!fora.has(i.id)&&(!m.has(i.id)||(i.u||0)>(m.get(i.id).u||0)))m.set(i.id,i);return[...m.values()].sort((x,y)=>x.id.localeCompare(y.id))};
+  const local=JSON.stringify([IMP.q.map(i=>i.id).sort(),IMP.c.map(i=>i.id+i.u).sort()]);
+  IMP.q=junta(IMP.q,ri.q);IMP.c=junta(IMP.c,ri.c);IMP.x=[...fora].sort();
+  if(local!==JSON.stringify([IMP.q.map(i=>i.id).sort(),IMP.c.map(i=>i.id+i.u).sort()])){localStorage.setItem(K('ec-imp-'+CONC),JSON.stringify(IMP));if(IMP.q.some(q=>!QID[q.id])){sessionStorage.setItem('ec-ir','importar');ocupado=false;return location.reload()}}
+  const textoI=JSON.stringify({q:IMP.q,c:IMP.c,x:IMP.x});
+  if((IMP.q.length||IMP.c.length||IMP.x.length)&&textoI!==arqI.texto)await gravarArquivo(nomeI,textoI,arqI.sha);
+
   /* progresso do concurso aberto */
   const nome=`progresso-${CONC}.json`,arq=await lerArquivo(nome),r=arq.texto?JSON.parse(arq.texto):null;
   carimbar();let mudou=false;

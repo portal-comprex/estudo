@@ -30,6 +30,9 @@ nav [data-v=perfis]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 #perfil{border-radius:20px;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #boasvindas{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}#boasvindas .card{max-width:420px;margin:0}
 
+nav [data-v=importar]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 3h2v9l3.5-3.5 1.4 1.4L12 16 6.1 9.9l1.4-1.4L11 12zM4 18h16v3H4z'/%3E%3C/svg%3E")}
+.leitura{max-width:780px;margin-left:auto;margin-right:auto;font-size:16px;line-height:1.7}.leitura li{margin-bottom:7px}
+
 /* barra superior */
 .topo{position:sticky;top:0;z-index:20;margin-left:var(--lado);display:flex;align-items:center;gap:12px;padding:12px 22px;background:var(--card);border-bottom:1px solid var(--bd)}
 .topo h1{font-size:18px;margin:0;flex:1}

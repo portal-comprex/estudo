@@ -35,5 +35,7 @@ Object.assign(ACOES,{
   for(const d of await indexedDB.databases?.()||[])if(d.name.startsWith(pre))indexedDB.deleteDatabase(d.name);
   PERFIS.splice(PERFIS.indexOf(p),1);gravarPerfis();ir('perfis')}
 });
-ir(aba);
+/* depois de importar, a página recarrega e volta para a mesma aba */
+const volta=sessionStorage.getItem('ec-ir');sessionStorage.removeItem('ec-ir');
+ir(volta&&TELAS[volta]?volta:aba);
 })();

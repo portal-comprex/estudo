@@ -17,6 +17,7 @@ const domAtual=()=>{const e=DOM.find(e=>!S.et[e.k]?.f);return e?e.dia:DOM.at(-1)
 const QS=[];
 for(const [ano,l] of [[2019,Q2019],[2021,Q2021]])for(const q of l)QS.push({id:ano+'-'+q[0],ano,n:q[0],t:q[1],g:q[2],txt:q[3],why:q[4],trap:q[5],flag:q[6]});
 if(!PRF)DEF.questoes.forEach((q,i)=>QS.push({id:'q'+i,ano:'',n:i+1,...q}));
+QS.push(...(window.IMPORTADAS||[]));
 const QID=Object.fromEntries(QS.map(q=>[q.id,q]));
 /* itens 19-21 de 2021 foram renumerados */
 if(PRF&&!S.v2){const m={'2021-19':'2021-21','2021-20':'2021-19','2021-21':'2021-20'},n={};S.hist.forEach(x=>x.q=m[x.q]||x.q);for(const[k,v]of Object.entries(S.notas))n[m[k]||k]=v;S.notas=n;S.v2=1;}
@@ -108,7 +109,7 @@ desemp(){const p=prioridade(),todos=Object.keys(TOPICOS).map(id=>({...T(id),...s
 erros(){const ult={};for(const x of S.hist)ult[x.q]=x;
  const errs=[...new Set(S.hist.filter(x=>!x.ok).map(x=>x.q))].map(id=>QID[id]),g={};for(const q of errs)(g[q.t]??=[]).push(q);
  const ordem=Object.keys(g).sort((a,b)=>T(b).s-T(a).s);
- $('#app').innerHTML=`<div class="card row"><h2 style="margin:0">Resumo dos meus erros</h2><button data-a="print">Imprimir / salvar em PDF</button></div>${ordem.length?ordem.map(id=>`<div class="card"><h3>${esc(T(id).mat)} — ${esc(T(id).nome)} <span class="tag">incidência ${nivel(T(id))}</span></h3>${g[id].map(q=>`<div class="et"><div>${PRF?`${q.ano} item ${q.n}`:`Questão ${q.n}`}: ${esc(q.txt)}</div><div><b class="ok">Certo é: ${esc(rotulo(q,q.g))}.</b> ${esc(q.why)}</div><div class="mu">Cuidado: ${esc(q.trap)} ${ult[q.id].ok?'<b class="ok">Já acertou depois.</b>':''}</div><textarea rows="1" placeholder="Minha anotação: por que errei" data-c="nota" data-v="${q.id}">${esc(S.notas[q.id])}</textarea></div>`).join('')}</div>`).join(''):'<div class="card">Nenhum erro registrado ainda.</div>'}`},
+ $('#app').innerHTML=`<div class="card row"><h2 style="margin:0">Resumo dos meus erros</h2><button data-a="print">Imprimir / salvar em PDF</button></div>${ordem.length?ordem.map(id=>`<div class="card"><h3>${esc(T(id).mat)} — ${esc(T(id).nome)} <span class="tag">incidência ${nivel(T(id))}</span></h3>${g[id].map(q=>`<div class="et"><div>${q.imp?esc(q.fonte):PRF?`${q.ano} item ${q.n}`:`Questão ${q.n}`}:${esc(q.txt)}</div><div><b class="ok">Certo é: ${esc(rotulo(q,q.g))}.</b> ${esc(q.why)}</div><div class="mu">Cuidado: ${esc(q.trap)} ${ult[q.id].ok?'<b class="ok">Já acertou depois.</b>':''}</div><textarea rows="1" placeholder="Minha anotação: por que errei" data-c="nota" data-v="${q.id}">${esc(S.notas[q.id])}</textarea></div>`).join('')}</div>`).join(''):'<div class="card">Nenhum erro registrado ainda.</div>'}`},
 
 resumos(){const f=this._m||'',mats=[...new Set(RESUMOS.map(r=>r[0]))];
  $('#app').innerHTML=`<div class="card row"><select data-c="rmat"><option value="">Todas as matérias</option>${mats.map(m=>`<option ${m===f?'selected':''}>${m}</option>`).join('')}</select><button data-a="abrirTudo">Mostrar/esconder respostas</button><span class="mu">Tente responder antes de abrir.</span></div>
@@ -137,7 +138,7 @@ function iniciar(modo,filtro){
 const opcoes=q=>q.alts?q.alts.map((x,i)=>'ABCDE'[i]):['C','E'];
 const rotulo=(q,a)=>q.alts?`${a}) ${q.alts['ABCDE'.indexOf(a)]}`:a==='C'?'CERTO':'ERRADO';
 function comentarios(q,m){return opcoes(q).map((a,i)=>{const certa=q.g===a,com=q.alts?q.coms[i]:certa?q.why:q.trap;return `<div class="alt ${certa?'certa':'errada'}"><b class="${certa?'ok':'no'}">${esc(rotulo(q,a))} — ${certa?'alternativa correta':'alternativa incorreta'}${m===a?' (sua resposta)':''}</b><br>${esc(com||'Sem comentário cadastrado.')}</div>`}).join('')+(q.flag?'<p class="mu">⚠ Gabarito deste item merece conferência na publicação oficial da banca.</p>':'')}
-function cab(q){const t=T(q.t);return `<div class="mu">${PRF?`Prova ${q.ano}, item ${q.n}`:`Questão ${q.n}`} · ${esc(t.mat)} — ${esc(t.nome)} · incidência ${nivel(t)}${t.alta?' · tendência de cair':''}</div><div class="q">${esc(q.txt)}</div>${PRF?`<button data-a="vertexto" data-v="${q.id}">Ver texto/figura na prova (pág. ${pagina(q)})</button><div id="pv-${q.id}"></div>`:''}`}
+function cab(q){const t=T(q.t);return `<div class="mu">${q.imp?esc(q.fonte):PRF?`Prova ${q.ano}, item ${q.n}`:`Questão ${q.n}`} ·${esc(t.mat)} — ${esc(t.nome)} · incidência ${nivel(t)}${t.alta?' · tendência de cair':''}</div><div class="q">${esc(q.txt)}</div>${PRF&&!q.imp?`<button data-a="vertexto" data-v="${q.id}">Ver texto/figura na prova (pág. ${pagina(q)})</button><div id="pv-${q.id}"></div>`:''}`}
 function mostrarQ(){
  const q=SESS.l[SESS.i];if(!q)return resultado();
  const m=SESS.r[SESS.i]?.m,ver=m&&SESS.modo==='treino';
