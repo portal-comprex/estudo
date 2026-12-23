@@ -78,6 +78,26 @@ ${c.resumo?`<div class="card leitura al"><h3>Resumo</h3>${blocos(c.resumo).map(b
 <div class="card leitura"><h3>Resumo próprio ou de IA</h3><textarea id="impResumo" rows="5" placeholder="Cole ou escreva o resumo">${esc(c.resumo)}</textarea><p class="row"><button class="pri" data-a="impSalvarResumo" data-v="${c.id}">Salvar resumo</button><button data-a="impPedirResumo" data-v="${c.id}">Copiar pedido para uma IA</button></p></div>
 <div class="card leitura"><h3>Texto completo</h3>${blocos(c.texto).map(b=>b.h?`<h3>${esc(b.h)}</h3>`:`<p>${esc(b.p)}</p>`).join('')}</div>`};
 
+/* apostilas e conteúdos anexados aparecem junto dos outros resumos, um tópico por título */
+const topicosDe=texto=>{const s=[{h:'Início',p:[]}];for(const b of blocos(texto))b.h?s.push({h:b.h,p:[]}):s.at(-1).p.push(b.p);return s.filter(x=>x.p.length)};
+const resumosBase=TELAS.resumos;
+TELAS.resumos=()=>{
+ resumosBase.call(TELAS);
+ const f=TELAS._m||'';
+ $('#app').insertAdjacentHTML('afterbegin',`<div class="card"><h3>Anexar apostila</h3><p class="row">${campoMat('apMat')}<datalist id="listaMat">${mats().map(m=>`<option>${esc(m)}</option>`).join('')}</datalist><input type="file" accept=".pdf,.docx,.txt" data-c="apostila"></p><p class="mu" id="apAviso">PDF com texto, Word ou TXT. Fica só neste navegador e, se conectada, na sua sincronização.</p></div>
+ ${IMP.c.filter(c=>!f||c.mat===f).map(c=>`<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(c.mat)} — ${esc(c.titulo)}</h3><span class="row"><button data-a="apPagina" data-v="${c.id}">Pontos principais</button><button data-a="apApagar" data-v="${c.id}">Remover</button></span></div>${topicosDe(c.texto).map(t=>`<details class="fc"><summary>${esc(t.h)}</summary>${t.p.map(p=>`<p>${esc(p)}</p>`).join('')}</details>`).join('')}</div>`).join('')}`);
+};
+MUDOU.apostila=async(v,el)=>{const arq=el.files[0];if(!arq)return;$('#apAviso').textContent='Lendo o arquivo…';
+ try{const texto=(await textoDe(arq)).trim();
+  if(!texto){ir('resumos');return alert('Não encontrei texto. PDF escaneado (imagem) não é lido pela página.')}
+  const c={id:novoId(),titulo:arq.name.replace(/\.\w+$/,''),texto,mat:$('#apMat').value.trim()||'Apostila',resumo:'',u:Date.now()};
+  IMP.c.push(c);if(!gravarImp())IMP.c.pop();TELAS._m='';ir('resumos');
+ }catch(e){ir('resumos');alert('Não consegui ler o arquivo: '+e.message)}};
+Object.assign(ACOES,{
+ apPagina:id=>{aberto=id;ir('importar')},
+ apApagar:id=>{if(!confirm('Remover esta apostila?'))return;IMP.x.push(id);IMP.c=IMP.c.filter(x=>x.id!==id);gravarImp();ir('resumos')}
+});
+
 ABAS.importar='Importar';
 TELAS.importar=()=>{
  const c=IMP.c.find(x=>x.id===aberto);if(c){$('#app').innerHTML=pagina(c);return}
