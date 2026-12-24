@@ -106,4 +106,83 @@ window.MAPAS=[{mat:'Administrativo',base:'Itens de Direito Administrativo nas pr
   ['Quem recebe','Pessoa jurídica ou consórcio','Pessoa [[física]] ou jurídica','Particular'],
   ['Vínculo','Contrato','Contrato de adesão, [[precário]]','Ato discricionário e precário']]},
  nos:[],pegadinhas:[['A concessão de serviço público pode ser feita a pessoa física.',false,'Apenas a pessoa jurídica ou consórcio de empresas.']]}
+]},
+{mat:'Trânsito',titulo:'Revisão: Legislação de Trânsito',base:'Nas provas PRF analisadas: **crimes de trânsito** (9 itens em 2019), **amarração de cargas** (6 em 2019), **tempo de direção** (6 em 2021), **pesos e dimensões** (5 em 2021), **infrações** (2 em 2013, 5 em 2019).',temas:[
+{t:'Novidades de 2025 e 2026',freq:'alta',tend:'Lei nova é alvo provável. Confira o texto no Planalto antes da prova.',
+ nos:[
+  ['**Toxicológico (Lei 15.153/2025)**',['Passa a ser exigido também na {{1ª}} habilitação das categorias **A e B**','Renovação periódica do exame continua sendo [[só para C, D e E]]']],
+  ['**CNH (Lei 15.428/2026)**',['Renovação automática para quem está no **Registro Nacional Positivo de Condutores**','Exames de aptidão física e mental [[continuam obrigatórios]]','CNH física ou digital, à escolha do condutor']],
+  ['**Categoria B (Lei 15.503/2026)**',['Pode conduzir elétrico ou híbrido (tração predominantemente elétrica) com PBT de até {{4.250 kg}}','Para os demais, o limite segue {{3.500 kg}}']],
+  ['**Formação (Res. CONTRAN 1.020/2025)**',['A autoescola [[deixou de ser o único caminho]] para a primeira habilitação']]],
+ pegadinhas:[
+  ['Um veículo a diesel com PBT de 4.000 kg pode ser conduzido com CNH categoria B.',false,'A exceção até 4.250 kg vale apenas para elétricos ou híbridos de tração predominantemente elétrica.'],
+  ['O condutor inscrito no registro positivo fica dispensado dos exames de aptidão física e mental.',false,'A renovação é automática, mas os exames continuam obrigatórios.']]},
+{t:'SNT e competências da PRF',freq:'média',
+ nos:[
+  ['**Normativos e consultivos**',['**CONTRAN**: órgão máximo normativo','CETRAN e CONTRANDIFE: estados e DF']],
+  ['**Executivos**',['SENATRAN (União), DETRAN (estados), órgãos municipais','**PRF** e Polícias Militares']],
+  ['**JARI**',['Julga o recurso em 1ª instância']],
+  ['**PRF (art. 20), nas rodovias e estradas federais**',['Patrulhamento ostensivo, autuação, aplicação e arrecadação de multas','Levantamento de locais de sinistro, socorro e salvamento','Credenciar escolta e fiscalizar cargas superdimensionadas ou perigosas']],
+  ['**PNATRANS**',['Meta: reduzir as mortes no trânsito em {{50%}} até {{2030}}']]],
+ pegadinhas:[['O CONTRAN é o órgão máximo executivo de trânsito da União.',false,'O CONTRAN é normativo e consultivo; o executivo é a SENATRAN.']]},
+{t:'Velocidade e circulação',freq:'alta',
+ tabela:{cab:['Via sem sinalização (art. 61)','Velocidade máxima'],linhas:[
+  ['Trânsito rápido','{{80 km/h}}'],['Arterial','{{60 km/h}}'],['Coletora','{{40 km/h}}'],['Local','{{30 km/h}}'],
+  ['Rodovia de pista dupla','{{110}} automóveis, camionetas e motos; {{90}} demais'],
+  ['Rodovia de pista simples','{{100}} automóveis, camionetas e motos; {{90}} demais'],['Estrada','{{60 km/h}}']]},
+ nos:[
+  ['**Velocidade mínima**',['[[Metade]] da máxima da via']],
+  ['**Ordem de prevalência (art. 89)**',['Ordens do agente > semáforo > demais sinais > normas de circulação']],
+  ['**Preferência sem sinalização**',['Quem está na **rodovia**, depois quem circula na **rotatória**, nos demais casos quem vem pela [[direita]]']],
+  ['**Excesso de velocidade (art. 218)**',['Até {{20%}}: média','De {{20%}} a {{50%}}: grave','Acima de {{50%}}: gravíssima ×3 e [[suspensão]]']]],
+ pegadinhas:[
+  ['Em rodovia de pista simples sem sinalização, o automóvel pode trafegar a 110 km/h.',false,'Pista simples: 100 km/h. Os 110 são para pista dupla.'],
+  ['As ordens do agente de trânsito prevalecem sobre o semáforo.',true,'É a ordem de prevalência do art. 89.']]},
+{t:'Infrações, penalidades e medidas administrativas',freq:'alta',
+ tabela:{cab:['Natureza','Pontos','Multa'],linhas:[['Leve','{{3}}','R$ 88,38'],['Média','{{4}}','R$ 130,16'],['Grave','{{5}}','R$ 195,23'],['Gravíssima','{{7}}','R$ 293,47 (pode ter multiplicador)']]},
+ nos:[
+  ['**Suspensão por pontos em 12 meses**',['{{20}} pontos: com duas ou mais gravíssimas','{{30}} pontos: com uma gravíssima','{{40}} pontos: sem gravíssima','Atividade remunerada: {{40}} pontos, [[qualquer que seja a natureza]]']],
+  ['**Penalidades (art. 256)**',['Advertência por escrito, multa, suspensão, cassação da CNH ou da PPD, curso de reciclagem','Aplicadas pela **autoridade** de trânsito']],
+  ['**Medidas administrativas (art. 269)**',['Retenção, remoção, recolhimento de documentos, transbordo, teste de alcoolemia','Podem ser adotadas pelo **agente**']],
+  ['**Advertência por escrito**',['Infração leve ou média, sem outra nos últimos {{12 meses}}: [[deve]] ser aplicada no lugar da multa']]],
+ pegadinhas:[
+  ['A apreensão do veículo é uma das penalidades previstas no CTB.',false,'Foi retirada do rol. Existe a remoção, que é medida administrativa.'],
+  ['A remoção do veículo é penalidade aplicada pela autoridade de trânsito.',false,'É medida administrativa.']]},
+{t:'Autuação e recursos',freq:'média',
+ nos:[
+  ['**Prazos**',['Expedir a notificação da autuação em {{30 dias}}, senão o auto é [[arquivado]]','Defesa prévia e indicação do condutor: ao menos {{30 dias}}','Notificar a penalidade em {{180 dias}} sem defesa ou {{360 dias}} com defesa']],
+  ['**Recursos**',['1ª instância: **JARI**. 2ª: CETRAN ou CONTRANDIFE, conforme o órgão autuador; há hipóteses de colegiado próprio para órgãos da União']],
+  ['**Descontos**',['Pagar até o vencimento: paga {{80%}}','Pelo sistema eletrônico, reconhecendo a infração: paga {{60%}}']]],
+ pegadinhas:[['Sem a notificação de autuação expedida em 30 dias, o auto de infração será arquivado.',true,'É o art. 281, § 1º, II.']]},
+{t:'Álcool e crimes de trânsito',freq:'alta',
+ nos:[
+  ['**Infração (art. 165 e 165-A)**',['Qualquer influência de álcool; **recusar o teste** também é infração','Gravíssima ×{{10}} e suspensão por {{12 meses}}; reincidência em 12 meses: [[dobra a multa]]']],
+  ['**Crime (art. 306)**',['{{0,34 mg/L}} de ar alveolar ou {{6 dg/L}} de sangue, ou sinais de alteração','Perigo [[abstrato]]']],
+  ['**Outros**',['Art. 304: omissão de socorro','Art. 305: fugir do local (constitucional, segundo o STF)','Art. 309: dirigir sem habilitação [[gerando perigo de dano]]','Art. 310: entregar o veículo a não habilitado: perigo abstrato (Súmula 575 do STJ)']]],
+ tabela:{cab:['Crime','Regra','Com álcool ou resultado grave'],linhas:[
+  ['302, homicídio culposo','detenção de {{2 a 4}} anos','álcool: reclusão de {{5 a 8}}'],
+  ['303, lesão culposa','detenção de {{6 meses a 2}} anos','álcool + lesão grave: reclusão de {{2 a 5}}'],
+  ['308, racha','detenção de {{6 meses a 3}} anos','lesão grave: {{3 a 6}}; morte: {{5 a 10}}']]},
+ pegadinhas:[
+  ['Para o crime do art. 309, basta dirigir sem habilitação.',false,'Exige perigo de dano. Sem ele, há apenas infração.'],
+  ['Quem presta pronto e integral socorro à vítima não será preso em flagrante.',true,'Art. 301 do CTB.']]},
+{t:'Tempo de direção e tacógrafo',freq:'alta',
+ nos:[
+  ['**Motorista profissional (art. 67-C)**',['Máximo de {{5h30}} ininterruptas','Carga: {{30 min}} de descanso a cada {{6 h}}','Passageiros: {{30 min}} a cada {{4 h}}','Descanso de {{11 h}} a cada 24 h; STF (ADI 5322) vedou o [[fracionamento]]']],
+  ['**Registrador (tacógrafo)**',['Obrigatório em escolares, transporte de passageiros com mais de {{10}} lugares e carga com PBT acima de {{4.536 kg}}']]],
+ pegadinhas:[['O motorista profissional pode dirigir por até seis horas sem parar.',false,'O limite ininterrupto é de 5h30.']]},
+{t:'Pesos, dimensões e cargas',freq:'alta',
+ tabela:{cab:['Item','Limite (Res. CONTRAN 882/2021)'],linhas:[['Largura','{{2,60 m}}'],['Altura','{{4,40 m}}'],['Comprimento, veículo simples','{{14 m}}'],['Eixo isolado, 2 pneus / 4 pneus','{{6 t}} / {{10 t}}'],['Conjunto em tandem duplo / triplo','{{17 t}} / {{25,5 t}}']]},
+ nos:[
+  ['**Tolerância (Lei 14.229/2021)**',['{{5%}} no PBT e PBTC','{{12,5%}} por eixo']],
+  ['**AET**',['Autorização para carga indivisível ou veículo que excede os limites']],
+  ['**Carga**',['Bem amarrada, sem cair, arrastar, comprometer a estabilidade ou [[encobrir luzes e placa]]']]],
+ pegadinhas:[['A altura máxima de um veículo, com ou sem carga, é de 4,40 m.',true,'Limite geral da Resolução 882/2021.']]},
+{t:'Habilitação, equipamentos e motocicletas',freq:'média',
+ nos:[
+  ['**Categorias**',['A: duas ou três rodas','B: até {{3.500 kg}} e {{8}} passageiros','C: carga acima de 3.500 kg','D: mais de 8 passageiros','E: combinação com reboque pesado']],
+  ['**Validade dos exames**',['Menos de 50 anos: {{10 anos}}','De 50 a 69: {{5 anos}}','70 ou mais: {{3 anos}}']],
+  ['**PPD**: validade de {{1 ano}}',['Perde o direito à CNH com infração grave, gravíssima ou [[reincidência em média]]']],
+  ['**Crianças**',['Menor de 10 anos que não atingiu {{1,45 m}}: banco traseiro com dispositivo de retenção','Na motocicleta: [[proibido]] menor de {{10 anos}}']]],
+ pegadinhas:[['Criança de 8 anos pode ser transportada em motocicleta se usar capacete.',false,'A idade mínima é de 10 anos.']]}
 ]}];
