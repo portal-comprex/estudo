@@ -11,7 +11,7 @@ const base=TELAS.resumos;
 TELAS.resumos=()=>{
  base.call(TELAS);
  const f=TELAS._m||'',l=MAPAS.filter(m=>!f||m.mat===f);
- $('#app').insertAdjacentHTML('afterbegin',l.map(m=>`<div class="card"><div class="row" style="justify-content:space-between"><h2>Revisão: Direito ${esc(m.mat)}</h2><span class="row"><button class="chip" data-a="mapaTreino">🙈 Esconder destaques</button><button class="chip" data-a="mapaTudo">Abrir tudo</button></span></div>
+ $('#app').insertAdjacentHTML('afterbegin',l.map(m=>`<div class="card"><div class="row" style="justify-content:space-between"><h2>${esc(m.titulo||'Revisão: Direito '+m.mat)}</h2><span class="row"><button class="chip" data-a="mapaTreino">🙈 Esconder destaques</button><button class="chip" data-a="mapaTudo">Abrir tudo</button></span></div>
  <p class="mu">${fmt(m.base)} Questões das pegadinhas são inéditas, escritas para treino.</p><p class="mu"><b class="m-c">azul</b> conceito · <b class="m-e">vermelho</b> exceção ou pegadinha · <b class="m-p">verde</b> prazo ou número</p>${m.temas.map(tema).join('')}</div>`).join(''));
 };
 Object.assign(ACOES,{
