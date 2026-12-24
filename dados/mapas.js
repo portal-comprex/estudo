@@ -252,4 +252,55 @@ window.MAPAS=[{mat:'Administrativo',base:'Itens de Direito Administrativo nas pr
  pegadinhas:[
   ['Em expediente a autoridade superior, o fecho adequado é "Atenciosamente".',false,'Para superior hierárquico usa-se "Respeitosamente".'],
   ['O pronome "Vossa Excelência" exige verbo na terceira pessoa.',true,'Embora se dirija ao interlocutor, a concordância é em terceira pessoa.']]}
+]},
+{mat:'Constitucional',titulo:'Revisão: Direito Constitucional',base:'Estude primeiro o art. 144 (é o artigo da PRF) e o art. 5º.',temas:[
+{t:'Segurança pública (art. 144)',freq:'alta',tend:'É o artigo mais próximo do cargo.',
+ nos:[
+  ['**Dever do Estado**, direito e responsabilidade de **todos**',['Preservar a ordem pública e a incolumidade das pessoas e do patrimônio']],
+  ['**Órgãos (rol taxativo)**',['Polícia Federal','**Polícia Rodoviária Federal**','Polícia Ferroviária Federal','Polícias civis','Polícias militares e corpos de bombeiros','**Polícias penais** (EC 104/2019)']],
+  ['**PRF (§ 2º)**',['Órgão permanente, organizado e mantido pela **União**, estruturado em carreira','**Patrulhamento ostensivo das rodovias federais**','[[Não exerce polícia judiciária]] nem apura infrações penais']],
+  ['**Guardas municipais (§ 8º)**',['Protegem bens, serviços e instalações do município; [[não estão no rol do caput]]']],
+  ['**Segurança viária (§ 10, EC 82/2014)**',['Educação, engenharia e fiscalização de trânsito']]],
+ pegadinhas:[
+  ['Compete à PRF exercer as funções de polícia judiciária nas rodovias federais.',false,'A PRF faz patrulhamento ostensivo.'],
+  ['As guardas municipais integram o rol do caput do art. 144.',false,'Estão no § 8º.'],
+  ['Cabe à Polícia Federal exercer as funções de polícia marítima, aeroportuária e de fronteiras.',true,'Art. 144, § 1º, III.']]},
+{t:'PEC da Segurança Pública (PEC 18/2025): em tramitação',freq:'média',tend:'[[Não é texto em vigor]] pelo que encontrei. Acompanhe a promulgação: se virar emenda, muda as atribuições da PRF.',
+ nos:[
+  ['**Situação pesquisada**',['Aprovada no Senado em novembro de 2026; não localizei a promulgação']],
+  ['**Pontos noticiados**',['Constitucionaliza o Sistema Único de Segurança Pública','PRF com atuação também em **ferrovias e hidrovias** federais','As notícias divergem sobre a mudança de nome da PRF','PRF continua [[sem polícia judiciária]]']]],
+ pegadinhas:[['Na redação em vigor do art. 144, o patrulhamento ostensivo das hidrovias federais é atribuição da PRF.',false,'O texto vigente fala em rodovias federais.']]},
+{t:'Direitos e garantias (art. 5º)',freq:'alta',
+ nos:[
+  ['**Inviolabilidades**',['**Casa**: entra sem consentimento em flagrante, desastre ou socorro a qualquer hora; por ordem judicial, [[só durante o dia]]','**Comunicações telefônicas**: interceptação por ordem judicial, para investigação criminal ou instrução penal']],
+  ['**Reunião**',['Sem armas, local aberto, **independe de autorização**, exige [[aviso prévio]]']],
+  ['**Associação**',['Dissolução compulsória só com decisão judicial [[transitada em julgado]]; suspensão basta decisão judicial']],
+  ['**Crimes**',['**Inafiançáveis e imprescritíveis**: racismo e ação de grupos armados','**Inafiançáveis e insuscetíveis de graça ou anistia**: tortura, tráfico, terrorismo, hediondos']],
+  ['**Proteção de dados** (EC 115/2022)',['Direito fundamental; competência **privativa da União** para legislar']]],
+ tabela:{cab:['Remédio','Protege','Observação'],linhas:[
+  ['Habeas corpus','Liberdade de locomoção','[[Gratuito]], sem advogado'],
+  ['Habeas data','Informação sobre a **própria pessoa**','Exige recusa administrativa prévia'],
+  ['Mandado de segurança','Direito líquido e certo','Prazo de {{120 dias}}'],
+  ['Mandado de injunção','Falta de norma regulamentadora','Individual ou coletivo'],
+  ['Ação popular','Patrimônio público, moralidade, meio ambiente','Só [[cidadão]] propõe']]},
+ pegadinhas:[
+  ['A reunião em local aberto ao público depende de autorização da autoridade competente.',false,'Independe de autorização; exige aviso prévio.'],
+  ['Pessoa jurídica pode propor ação popular.',false,'Só o cidadão (Súmula 365 do STF).']]},
+{t:'Direitos sociais e nacionalidade',freq:'média',
+ nos:[
+  ['**Art. 6º**',['Educação, saúde, alimentação, trabalho, moradia, transporte, lazer, segurança, previdência, proteção à maternidade e à infância, assistência aos desamparados']],
+  ['**Cargos privativos de brasileiro nato**',['Presidente e Vice, Presidentes da Câmara e do Senado, ministro do STF, diplomata, oficial das Forças Armadas, ministro da Defesa']],
+  ['**Perda da nacionalidade (EC 131/2023)**',['Cancelamento da naturalização por fraude ou atentado à ordem constitucional','Pedido expresso, ressalvada a apatridia','Adquirir outra nacionalidade [[não faz mais perder]] automaticamente a brasileira']]],
+ pegadinhas:[['O brasileiro nato que adquire voluntariamente outra nacionalidade perde automaticamente a brasileira.',false,'A EC 131/2023 acabou com essa perda automática.']]},
+{t:'Defesa do Estado',freq:'média',
+ tabela:{cab:['','Estado de defesa','Estado de sítio'],linhas:[
+  ['Hipótese','Ordem pública ou paz social em locais restritos; calamidade','Comoção grave nacional, falha do estado de defesa, guerra'],
+  ['Congresso','Aprecia [[depois]] do decreto','Autoriza [[antes]]'],
+  ['Prazo','{{30 dias}}, prorrogável uma vez','{{30 dias}} por vez; na guerra, enquanto durar']]},
+ nos:[],pegadinhas:[['A decretação do estado de sítio depende de prévia autorização do Congresso Nacional.',true,'Art. 137 da Constituição.']]},
+{t:'Poder Executivo e organização',freq:'baixa',
+ nos:[
+  ['**Presidente**',['Mandato de {{4 anos}}, uma reeleição','Vaga dos dois cargos nos 2 primeiros anos: eleição **direta** em {{90 dias}}; nos 2 últimos: **indireta** em {{30 dias}}']],
+  ['**Competências**',['**Privativa** da União: pode delegar aos estados por lei complementar','Trânsito e transporte: [[privativa da União]] (art. 22, XI)']]],
+ pegadinhas:[['Legislar sobre trânsito é competência concorrente entre União, estados e DF.',false,'É privativa da União (art. 22, XI).']]}
 ]}];
