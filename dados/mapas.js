@@ -185,4 +185,71 @@ window.MAPAS=[{mat:'Administrativo',base:'Itens de Direito Administrativo nas pr
   ['**PPD**: validade de {{1 ano}}',['Perde o direito à CNH com infração grave, gravíssima ou [[reincidência em média]]']],
   ['**Crianças**',['Menor de 10 anos que não atingiu {{1,45 m}}: banco traseiro com dispositivo de retenção','Na motocicleta: [[proibido]] menor de {{10 anos}}']]],
  pegadinhas:[['Criança de 8 anos pode ser transportada em motocicleta se usar capacete.',false,'A idade mínima é de 10 anos.']]}
+]},
+{mat:'Português',titulo:'Revisão: Língua Portuguesa',base:'Itens nas provas PRF (2013 · 2019 · 2021): **interpretação** 5 · 6 · 6; **reescrita** 2 · 2 · 4; **redação oficial** 0 · 0 · 5; **coesão** 3 · 4 · 1; **sintaxe e pontuação** 3 · 4 · 2.',temas:[
+{t:'Interpretação e compreensão',freq:'alta',
+ nos:[
+  ['**Compreensão**',['O que está [[escrito]] no texto. Comandos: "de acordo com o texto", "o autor afirma"']],
+  ['**Interpretação ou inferência**',['O que se **deduz** do texto. Comandos: "infere-se", "depreende-se", "subentende-se"','A conclusão precisa ter [[apoio no texto]], não na sua opinião']],
+  ['**Armadilhas**',['Troca de "pode" por "deve", ou de "alguns" por "todos"','**Extrapolação**: vai além do texto','**Redução**: toma uma parte pelo todo','**Contradição**: inverte causa e consequência']]],
+ pegadinhas:[
+  ['Se o texto diz que a medida "pode reduzir acidentes", é correto afirmar que ela reduzirá os acidentes.',false,'Possibilidade não é certeza.'],
+  ['Uma inferência correta pode trazer informação não escrita, desde que autorizada por pistas do texto.',true,'É a definição de inferência.']]},
+{t:'Reescrita de frases',freq:'alta',
+ nos:[
+  ['**A banca pergunta duas coisas**, leia o comando',['**Correção gramatical**','**Sentido original** (ou coerência)','Uma reescrita pode estar correta e [[mudar o sentido]]']],
+  ['**O que conferir**',['Concordância e regência depois da troca','Posição de "só", "apenas", "até": muda o alcance','Ordem adjetivo/substantivo: "pobre homem" e "homem pobre"','Voz ativa para passiva: tempo verbal mantido']]],
+ pegadinhas:[['Trocar "Só o agente multou o motorista" por "O agente só multou o motorista" mantém o sentido.',false,'Na primeira, ninguém além do agente multou; na segunda, o agente nada fez além de multar.']]},
+{t:'Coesão: conectivos',freq:'alta',
+ tabela:{cab:['Relação','Conectivos'],linhas:[
+  ['**Causa**','porque, visto que, já que, uma vez que, porquanto'],
+  ['**Consequência**','tanto que, de modo que, de sorte que'],
+  ['**Concessão**','embora, ainda que, conquanto, apesar de, [[posto que]]'],
+  ['**Oposição**','mas, porém, contudo, todavia, entretanto, no entanto'],
+  ['**Conclusão**','logo, portanto, por conseguinte, pois ([[depois do verbo]])'],
+  ['**Condição**','se, caso, contanto que, desde que (com subjuntivo)'],
+  ['**Conformidade**','conforme, segundo, consoante, como']]},
+ nos:[
+  ['**Pronomes que retomam**',['**este/isto**: o que vem depois ou o mais próximo','**esse/isso**: o que já foi dito','**onde**: só para [[lugar]]','**cujo**: indica posse e [[não admite artigo depois]]']]],
+ pegadinhas:[
+  ['"Conquanto" pode ser substituído por "porquanto" sem prejuízo do sentido.',false,'Conquanto é concessivo; porquanto é causal ou explicativo.'],
+  ['Na norma culta, "posto que" tem valor concessivo.',true,'Equivale a "embora".']]},
+{t:'Crase',freq:'média',
+ nos:[
+  ['**Regra**: preposição "a" + artigo "a"',['Teste: troque por palavra masculina. Se aparecer "ao", há crase']],
+  ['**Proibida**',['Antes de masculino e de verbo','Antes de pronomes pessoais e da maioria dos pronomes ([[a ela]], a essa, a ninguém)','Entre palavras repetidas: cara a cara','"a" no singular antes de plural: a pessoas']],
+  ['**Facultativa**',['Antes de nome próprio feminino','Antes de possessivo feminino singular: a(à) sua equipe','Depois de "até"']],
+  ['**Obrigatória**',['Horas determinadas: às 8h','Locuções femininas: à medida que, à noite, às pressas']]],
+ pegadinhas:[['Em "O relatório foi enviado à sua chefe", o sinal de crase é facultativo.',true,'Antes de possessivo feminino no singular o artigo é facultativo.']]},
+{t:'Pontuação',freq:'alta',
+ nos:[
+  ['**Vírgula proibida**',['Entre [[sujeito e verbo]]','Entre verbo e complemento']],
+  ['**Vírgula usada**',['Adjunto adverbial deslocado (facultativa se curto)','Aposto e vocativo','Orações adversativas e conclusivas']],
+  ['**Orações adjetivas**',['**Restritiva**: sem vírgula, delimita','**Explicativa**: entre vírgulas, generaliza','Tirar ou pôr a vírgula [[muda o sentido]]']]],
+ pegadinhas:[
+  ['Em "Os policiais que foram treinados atuarão", inserir vírgulas em torno de "que foram treinados" mantém o sentido.',false,'Sem vírgulas, só os treinados atuarão; com vírgulas, todos foram treinados.'],
+  ['Travessões que isolam um comentário podem, em geral, ser substituídos por vírgulas ou parênteses.',true,'Os três isolam termo intercalado.']]},
+{t:'Concordância e regência',freq:'média',
+ nos:[
+  ['**Verbos impessoais**',['**Haver** (existir) e **fazer** (tempo) ficam no [[singular]]: havia vagas; faz dois anos','**Existir** concorda normalmente: existiam vagas']],
+  ['**Partícula "se"**',['Apassivadora: vendem-se carros (concorda)','Índice de indeterminação: precisa-se de agentes ([[singular]])']],
+  ['**Regências cobradas**',['Assistir **a** (ver); visar **a** (almejar); aspirar **a** (desejar)','Obedecer e desobedecer **a**','Preferir uma coisa **a** outra, [[sem "do que"]]','Implicar (acarretar): sem preposição']]],
+ pegadinhas:[
+  ['A frase "Devem haver outras soluções" está correta.',false,'Haver no sentido de existir é impessoal e transmite a impessoalidade ao auxiliar: "Deve haver".'],
+  ['"A decisão implicará em atrasos" segue a norma-padrão.',false,'No sentido de acarretar: "implicará atrasos".']]},
+{t:'Colocação pronominal',freq:'baixa',
+ nos:[
+  ['**Próclise** (antes), atraída por',['Negação, advérbio, pronome relativo ou indefinido, conjunção subordinativa']],
+  ['**Mesóclise**',['Futuro sem palavra atrativa: dir-se-á']],
+  ['**Ênclise** (depois)',['Verbo no início da frase','[[Nunca]] com futuro nem com particípio']]],
+ pegadinhas:[['Em "Não se admite atraso", o pronome pode ser deslocado para depois do verbo.',false,'A negação atrai o pronome.']]},
+{t:'Redação oficial (Manual da Presidência, 3ª edição)',freq:'alta',tend:'Entrou com força em 2021, com 5 itens.',
+ nos:[
+  ['**Atributos**',['Clareza, precisão, objetividade, concisão, coesão, coerência, impessoalidade, formalidade, padronização, norma-padrão']],
+  ['**Padrão ofício**',['Ofício, aviso e memorando viraram só **ofício**','Partes: cabeçalho, identificação, local e data, endereçamento, assunto, texto, fecho, identificação do signatário']],
+  ['**Fechos**',['**Respeitosamente**: autoridade de hierarquia [[superior]]','**Atenciosamente**: mesma hierarquia ou inferior']],
+  ['**Tratamento**',['"Vossa Excelência" pede verbo na [[3ª pessoa]]','Dirigindo-se a homem, "Vossa Senhoria está **satisfeito**": adjetivo concorda com a pessoa','**Vossa** para falar com; **Sua** para falar de']]],
+ pegadinhas:[
+  ['Em expediente a autoridade superior, o fecho adequado é "Atenciosamente".',false,'Para superior hierárquico usa-se "Respeitosamente".'],
+  ['O pronome "Vossa Excelência" exige verbo na terceira pessoa.',true,'Embora se dirija ao interlocutor, a concordância é em terceira pessoa.']]}
 ]}];
