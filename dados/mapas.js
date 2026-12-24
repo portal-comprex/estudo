@@ -303,4 +303,61 @@ window.MAPAS=[{mat:'Administrativo',base:'Itens de Direito Administrativo nas pr
   ['**Presidente**',['Mandato de {{4 anos}}, uma reeleição','Vaga dos dois cargos nos 2 primeiros anos: eleição **direta** em {{90 dias}}; nos 2 últimos: **indireta** em {{30 dias}}']],
   ['**Competências**',['**Privativa** da União: pode delegar aos estados por lei complementar','Trânsito e transporte: [[privativa da União]] (art. 22, XI)']]],
  pegadinhas:[['Legislar sobre trânsito é competência concorrente entre União, estados e DF.',false,'É privativa da União (art. 22, XI).']]}
+]},
+{mat:'Penal',titulo:'Revisão: Direito Penal',base:'A **Lei 15.397/2026** mudou penas de furto, roubo, estelionato e receptação: material anterior a maio de 2026 está desatualizado nesses pontos.',temas:[
+{t:'Novidades: Lei 15.397/2026 (crimes patrimoniais)',freq:'alta',tend:'Em vigor desde {{4/5/2026}}. Pena nova não retroage para prejudicar o réu.',
+ tabela:{cab:['Crime','Pena de reclusão agora'],linhas:[
+  ['Furto simples','{{1 a 6}} anos'],['Furto qualificado (§ 4º)','{{2 a 8}} anos'],['Furto mediante fraude eletrônica','{{4 a 10}} anos'],['Furto de celular, computador, arma ou explosivo','{{4 a 10}} anos'],['Furto de fios e cabos','{{2 a 8}} anos'],
+  ['Roubo simples','{{6 a 10}} anos'],['Latrocínio','{{24 a 30}} anos'],['Estelionato','{{1 a 5}} anos'],['Fraude eletrônica (estelionato)','{{4 a 8}} anos'],['Receptação simples','{{2 a 6}} anos'],['Receptação de animal (art. 180-A)','{{3 a 8}} anos']]},
+ nos:[
+  ['**Também mudou**',['Roubo de **celular, computador** ou **arma de fogo** virou causa de aumento','**Estelionato**: o § 5º foi [[revogado]]; a ação volta a ser pública incondicionada','**Conta laranja**: ceder conta para dinheiro de crime passa a ser figura do estelionato','Aumento de pena para roubo com lesão grave foi [[vetado]]']]],
+ pegadinhas:[
+  ['O estelionato continua dependendo, em regra, de representação da vítima.',false,'O § 5º do art. 171 foi revogado pela Lei 15.397/2026.'],
+  ['A nova pena do roubo simples aplica-se a fatos praticados antes de sua vigência.',false,'Lei penal mais grave não retroage.']]},
+{t:'Aplicação da lei penal',freq:'média',
+ nos:[
+  ['**Tempo do crime**: teoria da **atividade**',['Momento da ação ou omissão']],
+  ['**Lugar do crime**: teoria da **ubiquidade**',['Onde ocorreu a ação ou o resultado']],
+  ['**Retroatividade**',['Só a lei [[mais benéfica]], mesmo após o trânsito em julgado','Lei temporária ou excepcional é **ultrativa**','Súmula 711: crime continuado ou permanente, aplica-se a lei mais grave vigente antes de cessar']]],
+ pegadinhas:[['Quanto ao lugar do crime, o Código Penal adota a teoria da atividade.',false,'Lugar: ubiquidade. Tempo: atividade.']]},
+{t:'Teoria do crime',freq:'alta',
+ nos:[
+  ['**Crime** = fato típico + ilícito + culpável',['**Fato típico**: conduta, resultado, nexo causal, tipicidade']],
+  ['**Excludentes de ilicitude**',['Legítima defesa, estado de necessidade, estrito cumprimento do dever legal, exercício regular de direito','O excesso é punível, doloso ou culposo']],
+  ['**Excludentes de culpabilidade**',['Inimputabilidade, erro de proibição inevitável, coação [[moral]] irresistível, obediência hierárquica a ordem não manifestamente ilegal','Coação [[física]] irresistível exclui a **conduta**']],
+  ['**Erro**',['**De tipo**: exclui o dolo; se evitável, pune a culpa prevista','**De proibição**: se inevitável, isenta; se evitável, reduz de {{1/6 a 1/3}}']],
+  ['**Iter criminis**',['**Tentativa**: reduz de {{1/3 a 2/3}}','**Desistência voluntária** e **arrependimento eficaz**: responde só pelos atos já praticados','**Arrependimento posterior**: sem violência, reparado até o recebimento da denúncia, reduz de {{1/3 a 2/3}}','**Crime impossível**: não se pune a tentativa']],
+  ['**Embriaguez**',['Voluntária ou culposa [[não exclui]] a imputabilidade']]],
+ pegadinhas:[
+  ['A coação física irresistível exclui a culpabilidade.',false,'Exclui a conduta, logo o fato típico.'],
+  ['No arrependimento eficaz, o agente responde apenas pelos atos já praticados.',true,'Art. 15 do Código Penal.']]},
+{t:'Concurso de pessoas',freq:'média',
+ nos:[['**Requisitos**',['Pluralidade de agentes e de condutas, relevância causal, liame subjetivo, identidade de infração','[[Não exige acordo prévio]]']],['**Comunicabilidade**',['Condições pessoais não se comunicam, [[salvo quando elementares]] do crime']]],
+ pegadinhas:[['O particular pode responder por peculato se concorrer com funcionário público, sabendo dessa condição.',true,'A condição de funcionário é elementar e se comunica.']]},
+{t:'Crimes contra a pessoa',freq:'média',
+ nos:[
+  ['**Homicídio**',['Simples: {{6 a 20}} anos','Qualificado: {{12 a 30}} anos','Contra agentes de segurança no exercício da função ou em razão dela: qualificado']],
+  ['**Feminicídio** (art. 121-A, Lei 14.994/2024)',['Crime autônomo: {{20 a 40}} anos']]],
+ pegadinhas:[['O feminicídio é atualmente uma qualificadora do homicídio.',false,'Desde a Lei 14.994/2024 é crime autônomo.']]},
+{t:'Patrimônio: distinções que caem',freq:'alta',
+ nos:[
+  ['**Furto** x **roubo**',['Roubo tem **violência ou grave ameaça**']],
+  ['**Furto mediante fraude** x **estelionato**',['Furto: a fraude distrai e o agente [[subtrai]]','Estelionato: a vítima, enganada, [[entrega]]']],
+  ['**Roubo** x **extorsão**',['Na extorsão a colaboração da vítima é indispensável']],
+  ['**Consumação** do furto e do roubo',['Basta a **inversão da posse**, sem posse mansa e pacífica (Súmula 582 para o roubo)']]],
+ pegadinhas:[['O roubo só se consuma com a posse mansa e pacífica do bem.',false,'Súmula 582 do STJ: basta a inversão da posse.']]},
+{t:'Crimes contra a Administração Pública',freq:'alta',tend:'Muito ligados à abordagem em rodovia: corrupção, desobediência, desacato, contrabando.',
+ tabela:{cab:['Crime','Conduta central'],linhas:[
+  ['**Peculato**','Apropriar-se ou desviar bem de que tem a posse pelo cargo'],
+  ['**Concussão**','[[Exigir]] vantagem indevida'],
+  ['**Corrupção passiva**','[[Solicitar, receber]] ou aceitar promessa'],
+  ['**Corrupção ativa**','Particular [[oferece ou promete]] a funcionário'],
+  ['**Prevaricação**','Retardar ou omitir ato por **interesse ou sentimento pessoal**'],
+  ['**Condescendência**','Não punir ou não comunicar subordinado, por **indulgência**'],
+  ['**Contrabando**','Mercadoria **proibida**'],
+  ['**Descaminho**','Iludir o **imposto** de mercadoria permitida']]},
+ nos:[['**Peculato culposo**',['Reparar antes da sentença irrecorrível [[extingue a punibilidade]]; depois, reduz a pena pela metade']]],
+ pegadinhas:[
+  ['O policial que exige dinheiro para não multar pratica corrupção passiva.',false,'Exigir é concussão.'],
+  ['A corrupção ativa só se consuma se o funcionário aceitar a vantagem.',false,'É crime formal: basta oferecer ou prometer.']]}
 ]}];
