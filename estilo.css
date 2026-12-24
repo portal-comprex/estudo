@@ -44,6 +44,17 @@ body[data-tela=noticias] #app::before,body[data-tela=concursos] #app::before,bod
 @media (max-width:860px){main::before{left:0}#app::before{height:110px;font-size:17px}}
 @media print{main::before,#app::before{display:none}}
 
+/* mapas de revisão */
+.m-tema{border:1px solid var(--bd);border-radius:12px;margin-top:8px;padding:10px 12px}.m-tema>summary{font-size:17px}
+.mapa,.mapa ul{list-style:none;margin:6px 0;padding:0}.mapa ul{margin-left:6px;padding-left:16px;border-left:3px solid var(--pri2);border-radius:12px 0 0 12px}
+.mapa li{padding:3px 0;position:relative}.mapa ul>li::before{content:"↳";position:absolute;left:-11px;color:var(--mu);background:var(--card);font-size:12px}
+.ramo{border:0;padding:0}.ramo>summary{font-weight:600}
+.m-c{color:#1677c8}.m-e{color:#d0342c}.m-p{color:#178a4a}
+.escondido .m-c:not(.visto),.escondido .m-e:not(.visto),.escondido .m-p:not(.visto){background:var(--bd);color:transparent;border-radius:4px;cursor:pointer}
+.m-tab th{background:var(--pri);color:var(--card)}.m-tab{margin:8px 0}
+.m-tend{background:var(--hover);border-radius:8px;padding:8px 10px}
+.m-peg{border-left:4px solid #d0342c;padding-left:12px;margin-top:12px}.m-peg h4{margin:4px 0}.m-item{margin-bottom:12px}.m-item p{margin:5px 0}
+
 /* barra superior */
 .topo{position:sticky;top:0;z-index:20;margin-left:var(--lado);display:flex;align-items:center;gap:12px;padding:12px 22px;background:var(--card);border-bottom:1px solid var(--bd)}
 .topo h1{font-size:18px;margin:0;flex:1}
