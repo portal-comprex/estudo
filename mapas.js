@@ -11,10 +11,13 @@ const base=TELAS.resumos;
 TELAS.resumos=()=>{
  base.call(TELAS);
  const f=TELAS._m||'',l=MAPAS.filter(m=>!f||m.mat===f);
- $('#app').insertAdjacentHTML('afterbegin',l.map(m=>`<div class="card"><div class="row" style="justify-content:space-between"><h2>${esc(m.titulo||'Revisão: Direito '+m.mat)}</h2><span class="row"><button class="chip" data-a="mapaTreino">🙈 Esconder destaques</button><button class="chip" data-a="mapaTudo">Abrir tudo</button></span></div>
+ /* com todas as disciplinas, um índice leva direto a cada uma */
+ const indice=f?'':`<div class="card"><h3>Revisões por disciplina</h3><div class="chips">${MAPAS.map((m,i)=>`<button class="chip" data-a="mapaIr" data-v="${i}">${esc(m.mat)}</button>`).join('')}</div></div>`;
+ $('#app').insertAdjacentHTML('afterbegin',indice+l.map(m=>`<div class="card" id="mapa-${MAPAS.indexOf(m)}" style="scroll-margin-top:80px"><div class="row" style="justify-content:space-between"><h2>${esc(m.titulo||'Revisão: Direito '+m.mat)}</h2><span class="row"><button class="chip" data-a="mapaTreino">🙈 Esconder destaques</button><button class="chip" data-a="mapaTudo">Abrir tudo</button></span></div>
  <p class="mu">${fmt(m.base)} Questões das pegadinhas são inéditas, escritas para treino.</p><p class="mu"><b class="m-c">azul</b> conceito · <b class="m-e">vermelho</b> exceção ou pegadinha · <b class="m-p">verde</b> prazo ou número</p>${m.temas.map(tema).join('')}</div>`).join(''));
 };
 Object.assign(ACOES,{
+ mapaIr:i=>document.getElementById('mapa-'+i)?.scrollIntoView({behavior:'smooth'}),
  mapaResp:(v,b)=>{const r=b.parentElement.querySelector('.m-resp'),ok=r.dataset.g===v;r.hidden=false;r.className='m-resp '+(ok?'ok':'no');r.querySelector('b').textContent=(ok?'Acertou. ':'Errou. ')+(r.dataset.g==='C'?'CERTO:':'ERRADO:')},
  mapaTreino:(v,b)=>{const on=document.body.classList.toggle('escondido');b.classList.toggle('on',on);b.textContent=on?'👀 Mostrar destaques':'🙈 Esconder destaques';document.querySelectorAll('.visto').forEach(e=>e.classList.remove('visto'))},
  mapaTudo:()=>{const d=[...document.querySelectorAll('.m-tema')],abrir=d.some(x=>!x.open);d.forEach(x=>x.open=abrir)}
