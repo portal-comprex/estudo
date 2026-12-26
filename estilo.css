@@ -57,7 +57,27 @@ body[data-tela=noticias] #app::before,body[data-tela=concursos] #app::before,bod
 
 .m-extra{background:var(--hover);border-radius:10px;padding:10px 14px;margin-top:12px}.m-extra h4{margin:8px 0 2px}.m-extra p{margin:4px 0}
 
+/* revisão no estilo "caderno à mão": papel branco, letra manuscrita, chaves coloridas e divisórias */
+.m-tema{--bg:#fff;--card:#fff;--tx:#111;--mu:#555;--bd:#c9ced8;--hover:#f4f6fa;--pri:#1565c0;--pri2:#111;background:#fff;color:#111;font-family:"Patrick Hand SC","Patrick Hand","Comic Sans MS",cursive;font-size:19px;letter-spacing:.01em;border-radius:4px}
+.m-tema[open]{padding:14px 20px}
+.m-tema>summary{font-size:24px;font-weight:400;text-decoration:underline;text-underline-offset:5px}
+.m-tema[open]>summary{padding-bottom:8px;border-bottom:3px solid #111;margin-bottom:10px}
+.m-tema b,.m-tema strong,.m-tema summary,.m-tema th{font-weight:400}
+.m-tema button,.m-tema .tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:13px;color:#111;background:#fff}
+.m-tema button.pri{background:#1f3864;color:#fff}
+.m-tema .tag.no{color:#c4291f}
+.m-tema .mapa ul{border-left:2px solid #111;border-radius:16px 0 0 16px}
+.m-tema .mapa>li{padding:8px 0;border-bottom:2px solid #111}.m-tema .mapa>li:last-child{border-bottom:0}
+.m-tema .ramo>summary{font-size:22px;text-decoration:underline;text-underline-offset:4px}
+.m-tema .mapa ul>li{padding-left:8px}.m-tema .mapa ul>li::before{content:"➜";background:#fff;color:#111;left:-9px}
+.m-tema .m-c{color:#0b8ed0}.m-tema .m-e{color:#e0201b}.m-tema .m-p{color:#12964a}
+.m-tema .m-tab{font-size:18px;border:2px solid #111}.m-tema .m-tab td,.m-tema .m-tab th{border:1px solid #333;text-align:center;vertical-align:middle}
+.m-tema .m-tab th{background:#1565c0;color:#fff}.m-tema .m-tab th:first-child{background:#e0201b}
+.m-tema .m-tab td:first-child{background:#1565c0;color:#fff}.m-tema .m-tab td:first-child b{color:#fff}
+.m-tema .m-extra{background:#f4f6fa}
+
 /* barra superior */
+.versao{display:block;margin-top:6px;font-size:11px;font-weight:400;letter-spacing:0;color:#b9c6e4}
 .topo{position:sticky;top:0;z-index:20;margin-left:var(--lado);display:flex;align-items:center;gap:12px;padding:12px 22px;background:var(--card);border-bottom:1px solid var(--bd)}
 .topo h1{font-size:18px;margin:0;flex:1}
 .topo label{font-size:13px;color:var(--mu)}
