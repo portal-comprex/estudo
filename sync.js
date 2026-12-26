@@ -1,9 +1,5 @@
-/* Sincronização pelo GitHub: o progresso vira um arquivo JSON num repositório PRIVADO seu.
-   O token fica só neste navegador, nunca no repositório. */
+/* Sincronização com a conta: junta o que está neste aparelho com o que está na nuvem. */
 (()=>{
-const CK=K('prf-github-v1');
-let C={};try{C=JSON.parse(localStorage.getItem(CK)||'{}')}catch(e){}
-const gravaC=()=>localStorage.setItem(CK,JSON.stringify(C));
 let msg='',timer=null,ocupado=false,denovo=false;
 
 /* marca quando cada registro mudou, comparando com a última foto */
@@ -25,42 +21,21 @@ function carimbar(){
 }
 const gravaS=()=>localStorage.setItem(KEY,JSON.stringify(S));
 gravaS();
-window.aoSalvar=()=>{carimbar();gravaS();if(C.token){clearTimeout(timer);timer=setTimeout(sincronizar,30000)}};
+window.aoSalvar=()=>{carimbar();gravaS();if(NUVEM.logado){clearTimeout(timer);timer=setTimeout(sincronizar,30000)}};
 
-const api=(caminho,op={})=>fetch(`https://api.github.com/repos/${C.dono}/${C.repo}${caminho}`,{...op,cache:'no-store',headers:{Authorization:'Bearer '+C.token,Accept:'application/vnd.github+json'}});
-const falha=r=>new Error(r.status===401?'token inválido ou vencido':r.status===404?'repositório não encontrado ou token sem acesso a ele':r.status===403?'o token não tem permissão de escrita (Contents: Read and write)':'GitHub respondeu '+r.status);
-const paraB64=t=>{let s='';for(const b of new TextEncoder().encode(t))s+=String.fromCharCode(b);return btoa(s)};
-const deB64=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
-
-async function conferirRepo(){
- const r=await api('');if(!r.ok)throw falha(r);
- if(!(await r.json()).private)throw new Error('este repositório é PÚBLICO. Use um repositório privado para o progresso');
-}
-async function lerArquivo(nome){
- const r=await api('/contents/'+nome);
- if(r.status===404)return{texto:'',sha:undefined};
- if(!r.ok)throw falha(r);
- const j=await r.json();let conteudo=j.content;
- if(!conteudo&&j.size){const b=await api('/git/blobs/'+j.sha);if(!b.ok)throw falha(b);conteudo=(await b.json()).content}
- return{texto:deB64(conteudo||''),sha:j.sha};
-}
-async function gravarArquivo(nome,texto,sha){
- const r=await api('/contents/'+nome,{method:'PUT',body:JSON.stringify({message:'Atualiza '+nome,content:paraB64(texto),sha})});
- if(r.status===409||r.status===422){denovo=true;return}  /* outro aparelho gravou antes: junta de novo */
- if(!r.ok)throw falha(r);
-}
+const lerArquivo=NUVEM.ler;
+const gravarArquivo=async(nome,texto,versao)=>{if(!await NUVEM.gravar(nome,texto,versao))denovo=true};
 const ordenado=o=>Object.fromEntries(Object.keys(o).sort().map(k=>[k,o[k]]));
 
 async function sincronizar(){
- if(!C.token)return;
+ if(!NUVEM.logado)return;
  if(ocupado){denovo=true;return}
  ocupado=true;
  try{
-  await conferirRepo();
   /* concursos cadastrados (edital e questões) */
   const arqC=await lerArquivo('concursos.json'),remotos=arqC.texto?JSON.parse(arqC.texto):{};
   let novos=false;for(const[id,d]of Object.entries(remotos))if(!LISTA[id]){LISTA[id]=d;novos=true}
-  if(novos){localStorage.setItem(K('prf-concursos'),JSON.stringify(LISTA));window.montarSeletor?.()}
+  if(novos){localStorage.setItem(K('prf-concursos'),JSON.stringify(LISTA));if(DEF?.vazio){ocupado=false;return location.reload()}window.montarSeletor?.()}
   const textoC=JSON.stringify(ordenado(LISTA));
   if(Object.keys(LISTA).length&&textoC!==arqC.texto)await gravarArquivo('concursos.json',textoC,arqC.sha);
 
@@ -96,19 +71,15 @@ async function sincronizar(){
  if(denovo){denovo=false;setTimeout(sincronizar,1500)}
 }
 
-ABAS.sync='Sincronizar';
-TELAS.sync=()=>{$('#app').innerHTML=`<div class="card"><h2>Sincronizar pelo GitHub</h2>${C.token?`<p>Conectado a <b>${esc(C.dono+'/'+C.repo)}</b></p><p class="row"><button class="pri" data-a="sincAgora">Sincronizar agora</button><button data-a="sincSair">Desconectar</button></p>`:`
-<p class="mu">Informe um repositório <b>privado</b> seu e um token com acesso só a ele.</p>
-<p class="row"><input id="gDono" placeholder="seu usuário do GitHub" value="${esc(C.dono)}"><input id="gRepo" placeholder="estudo-progresso" value="${esc(C.repo||'estudo-progresso')}"></p>
-<p class="row"><input id="gToken" type="password" size="45" placeholder="token (github_pat_...)"><button class="pri" data-a="sincEntrar">Conectar</button></p>`}<p>${esc(msg)}</p></div>`};
-ACOES.sincEntrar=async()=>{
- const dono=$('#gDono').value.trim(),repo=$('#gRepo').value.trim(),token=$('#gToken').value.trim();
- if(!/^[\w-]+$/.test(dono)||!/^[\w.-]+$/.test(repo)||!token){msg='Preencha usuário, repositório e token.';return ir('sync')}
- C={dono,repo,token};
- try{await conferirRepo();gravaC();await sincronizar()}catch(err){C={dono,repo};msg='Não conectou: '+err.message;ir('sync')}
-};
+ABAS.sync='Minha conta';
+TELAS.sync=()=>{$('#app').innerHTML=`<div class="card"><h2>Minha conta</h2><p><b>${esc(PERFIL.nome)}</b> · ${esc(NUVEM.email)}</p>
+<p class="row"><button class="pri" data-a="sincAgora">Sincronizar agora</button><button data-a="contaNome">Mudar nome</button><button data-a="contaSair">Sair</button></p><p>${esc(msg)}</p></div>
+<div class="card"><h3>Trocar minha senha</h3><p class="row"><input id="novaSenha" type="password" minlength="8" placeholder="nova senha (8 ou mais)" autocomplete="new-password"><button data-a="contaSenha">Trocar</button></p></div>
+<div class="card mu">Seu histórico, concursos, simulados e apostilas importadas acompanham a conta em qualquer aparelho. Os PDFs anexados na aba Materiais ficam só no aparelho.</div>`};
 ACOES.sincAgora=sincronizar;
-ACOES.sincSair=()=>{C={dono:C.dono,repo:C.repo};gravaC();msg='';ir('sync')};
-document.addEventListener('visibilitychange',()=>{if(C.token&&document.hidden){clearTimeout(timer);sincronizar()}});
+ACOES.contaSair=async()=>{await sincronizar();NUVEM.sair()};
+ACOES.contaNome=async()=>{const n=prompt('Seu nome',PERFIL.nome)?.trim();if(!n)return;try{await NUVEM.renomear(n.slice(0,30));location.reload()}catch(e){alert('Não consegui mudar: '+e.message)}};
+ACOES.contaSenha=async()=>{const s=$('#novaSenha').value;if(s.length<8)return alert('Use ao menos 8 caracteres.');try{await NUVEM.trocarSenha(s);$('#novaSenha').value='';alert('Senha trocada.')}catch(e){alert('Não consegui trocar: '+e.message)}};
+document.addEventListener('visibilitychange',()=>{if(NUVEM.logado&&document.hidden){clearTimeout(timer);sincronizar()}});
 sincronizar();
 })();
