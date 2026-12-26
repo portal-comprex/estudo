@@ -55,6 +55,8 @@ body[data-tela=noticias] #app::before,body[data-tela=concursos] #app::before,bod
 .m-tend{background:var(--hover);border-radius:8px;padding:8px 10px}
 .m-peg{border-left:4px solid #d0342c;padding-left:12px;margin-top:12px}.m-peg h4{margin:4px 0}.m-item{margin-bottom:12px}.m-item p{margin:5px 0}
 
+.m-extra{background:var(--hover);border-radius:10px;padding:10px 14px;margin-top:12px}.m-extra h4{margin:8px 0 2px}.m-extra p{margin:4px 0}
+
 /* barra superior */
 .topo{position:sticky;top:0;z-index:20;margin-left:var(--lado);display:flex;align-items:center;gap:12px;padding:12px 22px;background:var(--card);border-bottom:1px solid var(--bd)}
 .topo h1{font-size:18px;margin:0;flex:1}
