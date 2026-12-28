@@ -52,7 +52,7 @@ window.PERFIL=atual;
 window.K=k=>atual.id?`p-${atual.id}:${k}`:k;
 /* arquivos (áudios): a regra por usuário está em audios.sql */
 const storage=async(rota,op={})=>fetch(`${BASE}/storage/v1/${rota}`,{...op,headers:{apikey:CHAVE,Authorization:'Bearer '+await token(),...op.headers}});
-window.NUVEM={email:conta?sessao.email:'',logado:!!conta,uid:conta?sessao.uid:'',storage,urlStorage:BASE+'/storage/v1',ler,gravar,sair,
+window.NUVEM={email:conta?sessao.email:'',logado:!!conta,uid:conta?sessao.uid:'',rest,storage,urlStorage:BASE+'/storage/v1',ler,gravar,sair,
  trocarSenha:async senha=>auth('user',{password:senha},{metodo:'PUT',token:await token()}),
  renomear:async nome=>{atual.nome=nome;gravarContas();const l=await ler('perfil');await gravar('perfil',JSON.stringify({nome,prf:atual.prf}),l.sha)}};
 if(conta)return;
@@ -78,6 +78,8 @@ f.addEventListener('submit',async e=>{
  try{
   if(!pendente){
    sessao=nova(await auth('token?grant_type=password',{email:f.querySelector('#bvEmail').value.trim(),password:f.querySelector('#bvSenha').value}));
+   /* limite de aparelhos por conta (comunidade.sql) */
+   try{await rest('rpc/limitar_aparelhos',{method:'POST',body:'{}'})}catch(e){}
    if(contas[sessao.uid]){guardar();return location.reload()}
    const semDono=!Object.values(contas).some(c=>c.id==='')&&['prf-estudo-v1','prf-concursos'].some(k=>localStorage.getItem(k)!==null);
    const meu=semDono&&confirm('Este aparelho já tem um histórico de estudo salvo. Ele é seu?\n\nOK: levar para a sua conta.\nCancelar: começar sem ele.');
