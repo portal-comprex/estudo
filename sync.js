@@ -57,10 +57,12 @@ async function sincronizar(){
    for(const[k,v]of Object.entries(r.et))if(!S.et[k]||v.u>S.et[k].u){S.et[k]=v;mudou=true}
    for(const[k,v]of Object.entries(r.notas))if(r.notaT[k]>(S.notaT[k]||0)){S.notas[k]=v;S.notaT[k]=r.notaT[k];mudou=true}
    if(r.cfgT>S.cfgT){S.ref=r.ref;S.prova=r.prova;S.cfgT=r.cfgT;mudou=true}
+   /* simulados, redações e TAF: vale o registro mais novo de cada um */
+   for(const x of r.reg||[]){const i=(S.reg??=[]).findIndex(y=>y.id===x.id);if(i<0){S.reg.push(x);mudou=true}else if(x.u>S.reg[i].u){S.reg[i]=x;mudou=true}}
   }
   S.hist.sort((a,b)=>a.t-b.t||a.uid.localeCompare(b.uid));
   antes=foto();gravaS();
-  const texto=JSON.stringify({hist:S.hist,et:ordenado(S.et),notas:ordenado(S.notas),notaT:ordenado(S.notaT),ref:S.ref,prova:S.prova,cfgT:S.cfgT});
+  const texto=JSON.stringify({hist:S.hist,et:ordenado(S.et),notas:ordenado(S.notas),notaT:ordenado(S.notaT),ref:S.ref,prova:S.prova,cfgT:S.cfgT,reg:[...(S.reg||[])].sort((a,b)=>a.id.localeCompare(b.id))});
   if(texto!==arq.texto)await gravarArquivo(nome,texto,arq.sha);
   msg='Sincronizado em '+new Date().toLocaleString('pt-BR');
   /* não redesenha no meio de uma sessão de questões */
