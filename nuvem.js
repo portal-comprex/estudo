@@ -50,7 +50,9 @@ const conta=sessao&&contas[sessao.uid];
 const atual=conta||{id:'fora',nome:'',prf:false};
 window.PERFIL=atual;
 window.K=k=>atual.id?`p-${atual.id}:${k}`:k;
-window.NUVEM={email:conta?sessao.email:'',logado:!!conta,ler,gravar,sair,
+/* arquivos (áudios): a regra por usuário está em audios.sql */
+const storage=async(rota,op={})=>fetch(`${BASE}/storage/v1/${rota}`,{...op,headers:{apikey:CHAVE,Authorization:'Bearer '+await token(),...op.headers}});
+window.NUVEM={email:conta?sessao.email:'',logado:!!conta,uid:conta?sessao.uid:'',storage,urlStorage:BASE+'/storage/v1',ler,gravar,sair,
  trocarSenha:async senha=>auth('user',{password:senha},{metodo:'PUT',token:await token()}),
  renomear:async nome=>{atual.nome=nome;gravarContas();const l=await ler('perfil');await gravar('perfil',JSON.stringify({nome,prf:atual.prf}),l.sha)}};
 if(conta)return;
