@@ -19,7 +19,7 @@ for(const [ano,l] of [[2019,Q2019],[2021,Q2021]])for(const q of l)QS.push({id:an
 if(!PRF)DEF.questoes.forEach((q,i)=>QS.push({id:'q'+i,ano:'',n:i+1,...q}));
 QS.push(...(window.IMPORTADAS||[]));
 /* itens reais do Cebraspe de outros concursos: ano vazio para não contarem como "já cobradas na PRF" */
-if(PRF)for(const[n,t,g,pg,txt,why,trap]of window.QEXTRA||[])QS.push({id:'pf21-'+n,ano:'',orig:'pf',imp:1,n,t,g,txt,why,trap,pg,fonte:`Cebraspe · Polícia Federal 2021, Agente, item ${n}`,ctx:(window.QEXTRA_CTX.find(c=>n>=c[0]&&n<=c[1])||[])[2]});
+if(PRF)for(const[id,prova,itens,ctxs,url]of[['pf21','Polícia Federal 2021',window.QEXTRA,window.QEXTRA_CTX,window.QEXTRA_PROVA],['pf18','Polícia Federal 2018',window.QEXTRA18,window.QEXTRA18_CTX,window.QEXTRA18_PROVA]])for(const[n,t,g,pg,txt,why,trap]of itens||[])QS.push({id:id+'-'+n,ano:'',orig:id,imp:1,n,t,g,txt,why,trap,pg,url,fonte:`Cebraspe · ${prova}, Agente, item ${n}`,ctx:(ctxs.find(c=>n>=c[0]&&n<=c[1])||[])[2]});
 const QID=Object.fromEntries(QS.map(q=>[q.id,q]));
 /* itens 19-21 de 2021 foram renumerados */
 if(PRF&&!S.v2){const m={'2021-19':'2021-21','2021-20':'2021-19','2021-21':'2021-20'},n={};S.hist.forEach(x=>x.q=m[x.q]||x.q);for(const[k,v]of Object.entries(S.notas))n[m[k]||k]=v;S.notas=n;S.v2=1;}
@@ -95,7 +95,7 @@ crono(){const tipo=this._tipo||'c',l=tipo==='c'?CICLO:DOM,dias=[...new Set(l.map
 quest(){if(SESS)return mostrarQ();
  const mats=[...new Set(Object.values(TOPICOS).map(a=>a[0]))];
  $('#app').innerHTML=`<div class="card"><h2>Treinar</h2><div class="row">
- <select id="fAno" ${PRF?'':'hidden'}><option value="">Todas as provas</option><option value="2019">PRF 2019</option><option value="2021">PRF 2021</option><option value="pf">PF 2021 (Cebraspe)</option></select>
+ <select id="fAno" ${PRF?'':'hidden'}><option value="">Todas as provas</option><option value="2019">PRF 2019</option><option value="2021">PRF 2021</option><option value="pf21">PF 2021 (Cebraspe)</option><option value="pf18">PF 2018 (Cebraspe)</option></select>
  <select id="fMat"><option value="">Todas as matérias</option>${mats.map(m=>`<option>${m}</option>`).join('')}</select>
  <select id="fTop"><option value="">Todos os assuntos</option>${Object.keys(TOPICOS).map(id=>`<option value="${id}">${esc(T(id).mat+' — '+T(id).nome)}</option>`).join('')}</select>
  <select id="fSit"><option value="">Todas</option><option value="novas">Só não respondidas</option><option value="erradas">Só as que errei</option></select>
@@ -132,7 +132,7 @@ let SESS=null;
 function iniciar(modo,filtro){
  const f=filtro||{ano:$('#fAno').value,mat:$('#fMat').value,top:$('#fTop').value,sit:$('#fSit').value,qtd:+$('#fQtd').value};
  const ult={};for(const x of S.hist)ult[x.q]=x.ok;
- let l=QS.filter(q=>q.g!=='X'&&(!f.ano||(f.ano==='pf'?q.orig==='pf':q.ano==f.ano))&&(!f.mat||TOPICOS[q.t][0]===f.mat)&&(!f.mats||f.mats.includes(TOPICOS[q.t][0]))&&(!f.top||q.t===f.top)&&(f.sit!=='novas'||!(q.id in ult))&&(f.sit!=='erradas'||ult[q.id]===false));
+ let l=QS.filter(q=>q.g!=='X'&&(!f.ano||q.orig===f.ano||q.ano==f.ano)&&(!f.mat||TOPICOS[q.t][0]===f.mat)&&(!f.mats||f.mats.includes(TOPICOS[q.t][0]))&&(!f.top||q.t===f.top)&&(f.sit!=='novas'||!(q.id in ult))&&(f.sit!=='erradas'||ult[q.id]===false));
  if(!l.length)return alert('Nenhuma questão com esse filtro.');
  l=l.map(q=>[(q.id in ult?1:0)+Math.random(),q]).sort((a,b)=>a[0]-b[0]).slice(0,f.qtd).map(x=>x[1]);
  SESS={l,i:0,modo,r:[],ini:Date.now()};ir('quest');
@@ -140,7 +140,7 @@ function iniciar(modo,filtro){
 const opcoes=q=>q.alts?q.alts.map((x,i)=>'ABCDE'[i]):['C','E'];
 const rotulo=(q,a)=>q.alts?`${a}) ${q.alts['ABCDE'.indexOf(a)]}`:a==='C'?'CERTO':'ERRADO';
 function comentarios(q,m){return opcoes(q).map((a,i)=>{const certa=q.g===a,com=q.alts?q.coms[i]:certa?q.why:q.trap;return `<div class="alt ${certa?'certa':'errada'}"><b class="${certa?'ok':'no'}">${esc(rotulo(q,a))} — ${certa?'alternativa correta':'alternativa incorreta'}${m===a?' (sua resposta)':''}</b><br>${esc(com||'Sem comentário cadastrado.')}</div>`}).join('')+(q.flag?'<p class="mu">⚠ Gabarito deste item merece conferência na publicação oficial da banca.</p>':'')}
-function cab(q){const t=T(q.t);return `<div class="mu">${q.imp?esc(q.fonte):PRF?`Prova ${q.ano}, item ${q.n}`:`Questão ${q.n}`} ·${esc(t.mat)} — ${esc(t.nome)} · incidência ${nivel(t)}${t.alta?' · tendência de cair':''}</div>${q.ctx?`<p class="mu">${esc(q.ctx)}</p>`:''}<div class="q">${esc(q.txt)}</div>${q.orig?`<p class="mu"><a href="${QEXTRA_PROVA}#page=${q.pg}" target="_blank" rel="noopener">Abrir a prova oficial (pág. ${q.pg})</a></p>`:''}${PRF&&!q.imp?`<button data-a="vertexto" data-v="${q.id}">Ver texto/figura na prova (pág. ${pagina(q)})</button><div id="pv-${q.id}"></div>`:''}`}
+function cab(q){const t=T(q.t);return `<div class="mu">${q.imp?esc(q.fonte):PRF?`Prova ${q.ano}, item ${q.n}`:`Questão ${q.n}`} ·${esc(t.mat)} — ${esc(t.nome)} · incidência ${nivel(t)}${t.alta?' · tendência de cair':''}</div>${q.ctx?`<p class="mu">${esc(q.ctx)}</p>`:''}<div class="q">${esc(q.txt)}</div>${q.orig?`<p class="mu"><a href="${q.url}#page=${q.pg}" target="_blank" rel="noopener">Abrir a prova oficial (pág. ${q.pg})</a></p>`:''}${PRF&&!q.imp?`<button data-a="vertexto" data-v="${q.id}">Ver texto/figura na prova (pág. ${pagina(q)})</button><div id="pv-${q.id}"></div>`:''}`}
 function mostrarQ(){
  const q=SESS.l[SESS.i];if(!q)return resultado();
  const m=SESS.r[SESS.i]?.m,ver=m&&SESS.modo==='treino';
