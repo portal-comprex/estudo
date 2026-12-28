@@ -39,5 +39,5 @@ if(!PRF){
  window.PLANILHA={Ciclo:gerarCiclo(DEF.topicos,DEF.porDia),Domingos:[],'Como usar':[
   {B:'Como funciona',C:'Faça sempre a próxima etapa pendente, na ordem. O ciclo avança conforme você conclui.'},
   {B:'Prioridade',C:'★★★ aparece em 3 blocos com revisões R1 a R4; ★★ em 2 blocos com R1 a R3; ★ em 1 bloco, sem revisão.'}]};
- window.Q2019=[];window.Q2021=[];window.RESUMOS=[];window.CORRECOES=[];window.PEGADINHAS=[];window.TEXTOS={};
+ window.Q2019=[];window.Q2021=[];window.QEXTRA=[];window.RESUMOS=[];window.CORRECOES=[];window.PEGADINHAS=[];window.TEXTOS={};
 }
